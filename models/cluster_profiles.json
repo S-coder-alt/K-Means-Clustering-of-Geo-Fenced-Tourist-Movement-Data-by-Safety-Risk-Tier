@@ -1,0 +1,128 @@
+{
+  "n_clusters": 4,
+  "features": [
+    "footfall_density",
+    "avg_dwell_time_min",
+    "crowd_velocity_kmh",
+    "movement_entropy",
+    "night_movement_ratio",
+    "peak_rush_ratio",
+    "late_night_isolation_index",
+    "historical_incident_rate",
+    "severe_incident_ratio",
+    "mean_response_time_min",
+    "police_station_dist_km",
+    "lighting_score",
+    "cctv_coverage_pct"
+  ],
+  "pca_variance_ratio": [
+    46.66,
+    24.99,
+    8.76
+  ],
+  "pca_total_variance": 80.41,
+  "tier_mapping": {
+    "2": {
+      "tier_rank": 1,
+      "tier_name": "Tier 1 - Low Risk",
+      "badge": "Low Risk (Safe)",
+      "color": "#10B981",
+      "description": "High surveillance, excellent lighting, low incident history, rapid emergency response.",
+      "recommendation": "Standard routine tourist patrols; promote family & evening tourism.",
+      "risk_score": 1.028,
+      "centroid_metrics": {
+        "footfall_density": 1521.2333333333331,
+        "avg_dwell_time_min": 30.11666666666666,
+        "crowd_velocity_kmh": 5.805,
+        "movement_entropy": 0.2916666666666667,
+        "night_movement_ratio": 0.2855,
+        "peak_rush_ratio": 0.18216666666666667,
+        "late_night_isolation_index": 0.5508333333333334,
+        "historical_incident_rate": 0.09916666666666668,
+        "severe_incident_ratio": 0.12416666666666668,
+        "mean_response_time_min": 8.850000000000001,
+        "police_station_dist_km": 0.6200000000000001,
+        "lighting_score": 8.333333333333332,
+        "cctv_coverage_pct": 87.7
+      }
+    },
+    "3": {
+      "tier_rank": 2,
+      "tier_name": "Tier 2 - Moderate Risk",
+      "badge": "Moderate (Monitored)",
+      "color": "#06B6D4",
+      "description": "Dense daytime crowds, steady night activity, adequate lighting with isolated blindspots.",
+      "recommendation": "Deploy mobile information booths; periodic evening bike patrols.",
+      "risk_score": 2.4106,
+      "centroid_metrics": {
+        "footfall_density": 943.5827586206897,
+        "avg_dwell_time_min": 72.43103448275862,
+        "crowd_velocity_kmh": 2.998965517241379,
+        "movement_entropy": 0.32548275862068965,
+        "night_movement_ratio": 0.23396551724137932,
+        "peak_rush_ratio": 0.18755172413793103,
+        "late_night_isolation_index": 0.5591379310344827,
+        "historical_incident_rate": 0.15506896551724134,
+        "severe_incident_ratio": 0.21568965517241379,
+        "mean_response_time_min": 12.337931034482759,
+        "police_station_dist_km": 1.3982758620689655,
+        "lighting_score": 7.7172413793103445,
+        "cctv_coverage_pct": 76.76206896551724
+      }
+    },
+    "0": {
+      "tier_rank": 3,
+      "tier_name": "Tier 3 - Elevated Risk",
+      "badge": "Elevated (Caution)",
+      "color": "#F59E0B",
+      "description": "High late-night footfall, higher dwell times, elevated incident frequency, moderate response delay.",
+      "recommendation": "Increase CCTV density; station dedicated quick-response units from 22:00 to 05:00.",
+      "risk_score": 4.1456,
+      "centroid_metrics": {
+        "footfall_density": 1664.1999999999998,
+        "avg_dwell_time_min": 139.7,
+        "crowd_velocity_kmh": 2.1044444444444443,
+        "movement_entropy": 0.2734444444444445,
+        "night_movement_ratio": 0.669,
+        "peak_rush_ratio": 0.0808888888888889,
+        "late_night_isolation_index": 0.5696666666666667,
+        "historical_incident_rate": 0.17344444444444448,
+        "severe_incident_ratio": 0.3042222222222222,
+        "mean_response_time_min": 13.222222222222223,
+        "police_station_dist_km": 1.6055555555555556,
+        "lighting_score": 7.044444444444444,
+        "cctv_coverage_pct": 72.32222222222222
+      }
+    },
+    "1": {
+      "tier_rank": 4,
+      "tier_name": "Tier 4 - Critical Risk",
+      "badge": "Critical (High Alert)",
+      "color": "#EF4444",
+      "description": "Isolated late-night clusters, high severe incident ratio, poor lighting, distant emergency infrastructure.",
+      "recommendation": "Mandate high-mast lighting upgrades, install SOS call-points, permanent 24/7 tourist police post.",
+      "risk_score": 8.0012,
+      "centroid_metrics": {
+        "footfall_density": 188.41875000000005,
+        "avg_dwell_time_min": 80.09375,
+        "crowd_velocity_kmh": 3.08875,
+        "movement_entropy": 0.4615,
+        "night_movement_ratio": 0.31124999999999997,
+        "peak_rush_ratio": 0.17425,
+        "late_night_isolation_index": 0.6086875,
+        "historical_incident_rate": 0.7593125000000001,
+        "severe_incident_ratio": 0.2955625,
+        "mean_response_time_min": 23.96875,
+        "police_station_dist_km": 3.82125,
+        "lighting_score": 4.44375,
+        "cctv_coverage_pct": 34.112500000000004
+      }
+    }
+  },
+  "raw_to_tier": {
+    "2": 0,
+    "3": 1,
+    "0": 2,
+    "1": 3
+  }
+}

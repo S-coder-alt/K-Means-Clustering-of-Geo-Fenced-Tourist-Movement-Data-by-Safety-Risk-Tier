@@ -1,0 +1,93 @@
+{
+  "internal_metrics": {
+    "silhouette_score_overall": 0.0702,
+    "davies_bouldin_index": 2.9534,
+    "calinski_harabasz_score": 21.38,
+    "per_cluster_silhouette": {
+      "Tier_1": 0.2068,
+      "Tier_2": -0.2157,
+      "Tier_3": -0.3377,
+      "Tier_4": 0.7668
+    }
+  },
+  "external_validation_metrics": {
+    "adjusted_rand_index_ARI": 0.2943,
+    "normalized_mutual_info_NMI": 0.4549,
+    "homogeneity_score": 0.4299,
+    "completeness_score": 0.483,
+    "v_measure_score": 0.4549
+  },
+  "statistical_hypothesis_tests": {
+    "spearman_rank_corr_incident_rate": {
+      "coefficient": 0.7666,
+      "p_value": 9.4e-13,
+      "significant": true
+    },
+    "spearman_rank_corr_response_time": {
+      "coefficient": 0.7556,
+      "p_value": 2.99e-12,
+      "significant": true
+    },
+    "spearman_rank_corr_severe_ratio": {
+      "coefficient": 0.4637,
+      "p_value": 0.000191,
+      "significant": true
+    },
+    "kruskal_wallis_response_time": {
+      "h_statistic": 38.03,
+      "p_value": 2.78e-08,
+      "significant": true
+    },
+    "kruskal_wallis_incident_rate": {
+      "h_statistic": 37.89,
+      "p_value": 2.98e-08,
+      "significant": true
+    }
+  },
+  "cluster_tier_breakdown": {
+    "Tier_1": {
+      "tier_name": "Tier 1 - Low Risk",
+      "count": 6,
+      "pct_of_total": 10.0,
+      "mean_footfall_density": 1521.2,
+      "mean_night_ratio": 0.285,
+      "mean_incident_rate": 0.099,
+      "mean_response_time_min": 8.8,
+      "mean_police_dist_km": 0.62,
+      "mean_lighting_score": 8.3
+    },
+    "Tier_2": {
+      "tier_name": "Tier 2 - Moderate Risk",
+      "count": 29,
+      "pct_of_total": 48.3,
+      "mean_footfall_density": 943.6,
+      "mean_night_ratio": 0.234,
+      "mean_incident_rate": 0.155,
+      "mean_response_time_min": 12.3,
+      "mean_police_dist_km": 1.4,
+      "mean_lighting_score": 7.7
+    },
+    "Tier_3": {
+      "tier_name": "Tier 3 - Elevated Risk",
+      "count": 9,
+      "pct_of_total": 15.0,
+      "mean_footfall_density": 1664.2,
+      "mean_night_ratio": 0.669,
+      "mean_incident_rate": 0.173,
+      "mean_response_time_min": 13.2,
+      "mean_police_dist_km": 1.61,
+      "mean_lighting_score": 7.0
+    },
+    "Tier_4": {
+      "tier_name": "Tier 4 - Critical Risk",
+      "count": 16,
+      "pct_of_total": 26.7,
+      "mean_footfall_density": 188.4,
+      "mean_night_ratio": 0.311,
+      "mean_incident_rate": 0.759,
+      "mean_response_time_min": 24.0,
+      "mean_police_dist_km": 3.82,
+      "mean_lighting_score": 4.4
+    }
+  }
+}

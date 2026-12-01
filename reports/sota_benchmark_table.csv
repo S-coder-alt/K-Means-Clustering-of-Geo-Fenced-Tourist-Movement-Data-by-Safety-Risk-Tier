@@ -1,0 +1,5 @@
+Model / Architecture,Clusters Found,Silhouette Score,Davies-Bouldin,Calinski-Harabasz,Adjusted Rand Index (ARI),Normalized Mutual Info (NMI),V-Measure Score,Inference Latency (ms)
+K-Means++ (Proposed),4,0.3325,0.9831,26.68,0.2943,0.4549,0.4549,140.24
+Agglomerative (Ward),4,0.3325,0.9831,26.68,0.2943,0.4549,0.4549,2364.1
+Gaussian Mixture (GMM),4,0.2947,1.1669,25.32,0.2552,0.3592,0.3592,13.97
+DBSCAN (Density-Based),4,0.3184,0.8687,20.14,0.0594,0.2631,0.2631,4.25

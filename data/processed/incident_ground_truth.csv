@@ -1,0 +1,61 @@
+zone_id,zone_name,category,incident_count,historical_incident_rate,severe_incident_ratio,mean_response_time_min,ground_truth_score,ground_truth_tier
+Z01,Heritage Fort & Palace,Heritage,18,0.115,0.333,10.2,0.2587,Tier 2 - Moderate Risk
+Z02,Old Town Cathedral Square,Heritage,15,0.109,0.133,9.5,0.1626,Tier 1 - Low Risk
+Z03,Colonial Museum Walk,Heritage,9,0.082,0.222,7.6,0.1752,Tier 1 - Low Risk
+Z04,Ancient Stone Amphitheater,Heritage,20,0.243,0.25,16.9,0.3206,Tier 3 - Elevated Risk
+Z05,Spice Plantation Heritage Trail,Heritage,25,0.433,0.24,19.9,0.4126,Tier 3 - Elevated Risk
+Z06,Dynasty Gate & Clocktower,Heritage,10,0.079,0.2,11.0,0.1997,Tier 1 - Low Risk
+Z07,Maritime Naval Museum,Heritage,13,0.174,0.154,14.8,0.2426,Tier 2 - Moderate Risk
+Z08,Fortress Bastion Viewpoint,Heritage,48,0.528,0.229,18.1,0.4074,Tier 3 - Elevated Risk
+Z09,Central Marina Promenade,Waterfront,18,0.097,0.333,8.4,0.2341,Tier 2 - Moderate Risk
+Z10,Sunset Palm Beach North,Waterfront,29,0.127,0.241,14.0,0.2757,Tier 2 - Moderate Risk
+Z11,Sunset Palm Beach South,Waterfront,27,0.131,0.222,16.2,0.2879,Tier 2 - Moderate Risk
+Z12,Rocky Lighthouse Cove,Waterfront,40,0.623,0.625,22.1,0.6396,Tier 4 - Critical Risk
+Z13,Fisherman Harbor Wharf,Waterfront,16,0.167,0.188,12.8,0.2469,Tier 2 - Moderate Risk
+Z14,Golden Sands Bay,Waterfront,33,0.154,0.212,14.2,0.2721,Tier 2 - Moderate Risk
+Z15,Mangrove Estuary Boardwalk,Waterfront,29,0.621,0.345,16.9,0.4665,Tier 3 - Elevated Risk
+Z16,Azure Coral Beach,Waterfront,29,0.19,0.138,16.8,0.2861,Tier 2 - Moderate Risk
+Z17,Neon Strip Entertainment District,Nightlife,39,0.156,0.282,11.3,0.2576,Tier 2 - Moderate Risk
+Z18,Electric Alley Club Corridor,Nightlife,31,0.142,0.419,13.3,0.3397,Tier 3 - Elevated Risk
+Z19,Moonlight Beach Lounge Row,Nightlife,32,0.191,0.344,17.1,0.366,Tier 3 - Elevated Risk
+Z20,Underground Music Precinct,Nightlife,42,0.364,0.333,19.2,0.4277,Tier 3 - Elevated Risk
+Z21,Skyline Rooftop Pub Cluster,Nightlife,19,0.124,0.158,8.3,0.1648,Tier 1 - Low Risk
+Z22,Midnight Tavern Hub,Nightlife,26,0.141,0.423,13.1,0.3499,Tier 3 - Elevated Risk
+Z23,Bohemian Night Bazaar Strip,Nightlife,39,0.166,0.256,16.0,0.313,Tier 3 - Elevated Risk
+Z24,Grand Artisan Flea Market,Market,21,0.091,0.381,13.6,0.309,Tier 3 - Elevated Risk
+Z25,Old City Spice Bazaar,Market,22,0.115,0.227,9.0,0.2042,Tier 1 - Low Risk
+Z26,Riverside Night Flea Market,Market,46,0.205,0.152,14.1,0.2568,Tier 2 - Moderate Risk
+Z27,Textile & Handicrafts Arcade,Market,15,0.106,0.333,8.5,0.2296,Tier 2 - Moderate Risk
+Z28,Seafood & Produce Central Plaza,Market,22,0.121,0.182,10.0,0.1989,Tier 1 - Low Risk
+Z29,Jewelry & Gems Covered Market,Market,10,0.078,0.4,6.7,0.2354,Tier 2 - Moderate Risk
+Z30,Cliffside Panoramic Overlook,Scenic,35,0.649,0.286,23.7,0.5311,Tier 4 - Critical Risk
+Z31,Eagle Crest Mountain Trail,Scenic,30,0.771,0.167,27.4,0.5499,Tier 4 - Critical Risk
+Z32,Hidden Lagoon & Valley Gap,Scenic,38,1.004,0.5,30.2,0.7626,Tier 4 - Critical Risk
+Z33,Coastal Bluff Hiking Path,Scenic,19,0.401,0.316,24.5,0.4869,Tier 4 - Critical Risk
+Z34,Sunset Point Ridge,Scenic,34,0.447,0.059,20.0,0.3526,Tier 3 - Elevated Risk
+Z35,Waterfall Sanctuary Reserve,Scenic,37,1.218,0.162,30.2,0.6928,Tier 4 - Critical Risk
+Z36,Central Railway Terminus Square,Transit,22,0.076,0.136,7.9,0.1438,Tier 1 - Low Risk
+Z37,Intercity Tourist Bus Terminal,Transit,24,0.09,0.083,9.4,0.1443,Tier 1 - Low Risk
+Z38,International Cruise Pier,Transit,16,0.106,0.188,9.7,0.1863,Tier 1 - Low Risk
+Z39,Airport Shuttle Transfer Hub,Transit,14,0.071,0.143,7.4,0.1362,Tier 1 - Low Risk
+Z40,Water Taxi & Ferry Dock,Transit,22,0.153,0.136,9.2,0.1778,Tier 1 - Low Risk
+Z41,Royal Botanical Sanctuary,Park,18,0.17,0.111,11.2,0.1984,Tier 1 - Low Risk
+Z42,Urban Riverside Green Park,Park,13,0.107,0.154,10.5,0.1865,Tier 1 - Low Risk
+Z43,Dune Eco-Preserve Dunes,Park,33,0.758,0.242,22.6,0.5177,Tier 4 - Critical Risk
+Z44,Hillside Deer Forest Park,Park,26,0.517,0.192,20.1,0.4128,Tier 3 - Elevated Risk
+Z45,Peace Memorial Sculpture Park,Park,11,0.136,0.364,11.9,0.2817,Tier 2 - Moderate Risk
+Z46,Secluded Sea Caves Point,Scenic,39,1.585,0.385,32.3,0.8668,Tier 4 - Critical Risk
+Z47,Backwater Kayak Launch Point,Waterfront,24,0.539,0.125,17.3,0.3633,Tier 3 - Elevated Risk
+Z48,Heritage Lighthouse Hilltop,Heritage,27,0.242,0.111,14.5,0.2544,Tier 2 - Moderate Risk
+Z49,Gourmet Food Truck Park,Nightlife,21,0.123,0.333,10.9,0.2784,Tier 2 - Moderate Risk
+Z50,Artisan Ceramic Village,Heritage,13,0.217,0.154,14.4,0.2546,Tier 2 - Moderate Risk
+Z51,Surfer Reef Break Beach,Waterfront,31,0.27,0.161,19.1,0.3314,Tier 3 - Elevated Risk
+Z52,Neon Arcade Game Alley,Nightlife,21,0.154,0.19,9.8,0.2076,Tier 2 - Moderate Risk
+Z53,Historic Church of Bells,Heritage,8,0.071,0.125,9.6,0.1484,Tier 1 - Low Risk
+Z54,Vintage Souvenir Flea Lane,Market,22,0.124,0.273,12.7,0.2708,Tier 2 - Moderate Risk
+Z55,Pine Forest Canopy Walk,Park,30,0.579,0.267,20.8,0.4692,Tier 4 - Critical Risk
+Z56,Harbor Ferry Terminal Pier,Transit,17,0.099,0.059,9.5,0.1371,Tier 1 - Low Risk
+Z57,Midnight Rave Sandspit,Nightlife,45,0.515,0.467,26.1,0.6061,Tier 4 - Critical Risk
+Z58,Pilgrim Sanctuary Shrine,Heritage,17,0.153,0.118,10.9,0.1918,Tier 1 - Low Risk
+Z59,Scenic Riverfront Jetty,Waterfront,13,0.095,0.154,10.6,0.1857,Tier 1 - Low Risk
+Z60,Deserted Quarry Cliff,Scenic,37,1.489,0.351,29.4,0.8152,Tier 4 - Critical Risk

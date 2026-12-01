@@ -1,0 +1,46 @@
+[
+  {
+    "Model / Architecture": "K-Means++ (Proposed)",
+    "Clusters Found": 4,
+    "Silhouette Score": 0.3325,
+    "Davies-Bouldin": 0.9831,
+    "Calinski-Harabasz": 26.68,
+    "Adjusted Rand Index (ARI)": 0.2943,
+    "Normalized Mutual Info (NMI)": 0.4549,
+    "V-Measure Score": 0.4549,
+    "Inference Latency (ms)": 140.24
+  },
+  {
+    "Model / Architecture": "Agglomerative (Ward)",
+    "Clusters Found": 4,
+    "Silhouette Score": 0.3325,
+    "Davies-Bouldin": 0.9831,
+    "Calinski-Harabasz": 26.68,
+    "Adjusted Rand Index (ARI)": 0.2943,
+    "Normalized Mutual Info (NMI)": 0.4549,
+    "V-Measure Score": 0.4549,
+    "Inference Latency (ms)": 2364.1
+  },
+  {
+    "Model / Architecture": "Gaussian Mixture (GMM)",
+    "Clusters Found": 4,
+    "Silhouette Score": 0.2947,
+    "Davies-Bouldin": 1.1669,
+    "Calinski-Harabasz": 25.32,
+    "Adjusted Rand Index (ARI)": 0.2552,
+    "Normalized Mutual Info (NMI)": 0.3592,
+    "V-Measure Score": 0.3592,
+    "Inference Latency (ms)": 13.97
+  },
+  {
+    "Model / Architecture": "DBSCAN (Density-Based)",
+    "Clusters Found": 4,
+    "Silhouette Score": 0.3184,
+    "Davies-Bouldin": 0.8687,
+    "Calinski-Harabasz": 20.14,
+    "Adjusted Rand Index (ARI)": 0.0594,
+    "Normalized Mutual Info (NMI)": 0.2631,
+    "V-Measure Score": 0.2631,
+    "Inference Latency (ms)": 4.25
+  }
+]

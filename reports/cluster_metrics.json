@@ -1,0 +1,51 @@
+[
+  {
+    "k": 2,
+    "inertia": 521.89,
+    "silhouette_score": 0.3318,
+    "davies_bouldin_index": 1.2087,
+    "calinski_harabasz_score": 28.68
+  },
+  {
+    "k": 3,
+    "inertia": 385.49,
+    "silhouette_score": 0.3411,
+    "davies_bouldin_index": 1.0325,
+    "calinski_harabasz_score": 29.17
+  },
+  {
+    "k": 4,
+    "inertia": 321.09,
+    "silhouette_score": 0.3325,
+    "davies_bouldin_index": 0.9831,
+    "calinski_harabasz_score": 26.68
+  },
+  {
+    "k": 5,
+    "inertia": 258.87,
+    "silhouette_score": 0.3432,
+    "davies_bouldin_index": 1.0046,
+    "calinski_harabasz_score": 27.68
+  },
+  {
+    "k": 6,
+    "inertia": 218.17,
+    "silhouette_score": 0.2998,
+    "davies_bouldin_index": 1.0985,
+    "calinski_harabasz_score": 27.81
+  },
+  {
+    "k": 7,
+    "inertia": 197.38,
+    "silhouette_score": 0.2955,
+    "davies_bouldin_index": 1.0348,
+    "calinski_harabasz_score": 26.07
+  },
+  {
+    "k": 8,
+    "inertia": 180.64,
+    "silhouette_score": 0.2663,
+    "davies_bouldin_index": 1.0993,
+    "calinski_harabasz_score": 24.65
+  }
+]

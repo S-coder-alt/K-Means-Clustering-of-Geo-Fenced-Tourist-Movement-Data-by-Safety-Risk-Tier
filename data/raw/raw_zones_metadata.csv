@@ -1,0 +1,61 @@
+zone_id,zone_name,category,latitude,longitude,radius_meters,area_sqkm,base_footfall_daily,base_night_ratio,base_risk_factor,police_station_dist_km,lighting_score,cctv_coverage_pct
+Z01,Heritage Fort & Palace,Heritage,15.498,73.818,550,0.95,4304,0.132,0.187,1.21,8.5,84.8
+Z02,Old Town Cathedral Square,Heritage,15.503,73.912,400,0.503,3773,0.147,0.148,0.8,8.8,90.1
+Z03,Colonial Museum Walk,Heritage,15.492,73.829,350,0.385,2993,0.116,0.13,0.62,9.0,91.7
+Z04,Ancient Stone Amphitheater,Heritage,15.512,73.805,450,0.636,2259,0.218,0.243,1.84,7.1,69.4
+Z05,Spice Plantation Heritage Trail,Heritage,15.421,74.02,800,2.011,1581,0.074,0.096,3.19,6.0,50.1
+Z06,Dynasty Gate & Clocktower,Heritage,15.496,73.835,300,0.283,3459,0.194,0.186,0.89,8.2,80.1
+Z07,Maritime Naval Museum,Heritage,15.385,73.834,400,0.503,2050,0.129,0.134,1.54,7.7,74.4
+Z08,Fortress Bastion Viewpoint,Heritage,15.525,73.774,500,0.785,2492,0.299,0.362,2.82,6.4,59.7
+Z09,Central Marina Promenade,Waterfront,15.489,73.808,600,1.131,5077,0.228,0.193,0.69,8.5,88.2
+Z10,Sunset Palm Beach North,Waterfront,15.545,73.755,750,1.767,6265,0.394,0.428,1.91,7.0,64.8
+Z11,Sunset Palm Beach South,Waterfront,15.535,73.759,700,1.539,5665,0.388,0.443,2.09,6.8,62.2
+Z12,Rocky Lighthouse Cove,Waterfront,15.53,73.748,450,0.636,1758,0.438,0.513,3.49,4.8,40.2
+Z13,Fisherman Harbor Wharf,Waterfront,15.482,73.821,500,0.785,2631,0.306,0.324,1.41,7.0,67.9
+Z14,Golden Sands Bay,Waterfront,15.58,73.738,850,2.27,5878,0.302,0.351,1.95,7.0,72.8
+Z15,Mangrove Estuary Boardwalk,Waterfront,15.46,73.865,600,1.131,1279,0.107,0.174,2.36,5.6,45.7
+Z16,Azure Coral Beach,Waterfront,15.602,73.725,650,1.327,4179,0.406,0.472,2.59,6.2,55.2
+Z17,Neon Strip Entertainment District,Nightlife,15.551,73.76,500,0.785,6835,0.655,0.605,1.07,7.9,82.4
+Z18,Electric Alley Club Corridor,Nightlife,15.558,73.765,400,0.503,5992,0.748,0.705,1.51,6.9,74.9
+Z19,Moonlight Beach Lounge Row,Nightlife,15.572,73.745,550,0.95,4582,0.677,0.636,2.28,6.1,58.4
+Z20,Underground Music Precinct,Nightlife,15.548,73.771,350,0.385,3159,0.745,0.729,2.66,5.3,52.6
+Z21,Skyline Rooftop Pub Cluster,Nightlife,15.495,73.825,300,0.283,4185,0.617,0.422,0.54,8.7,87.4
+Z22,Midnight Tavern Hub,Nightlife,15.564,73.758,450,0.636,5042,0.714,0.677,1.79,6.4,65.1
+Z23,Bohemian Night Bazaar Strip,Nightlife,15.585,73.748,600,1.131,6421,0.622,0.551,2.2,6.5,70.0
+Z24,Grand Artisan Flea Market,Market,15.578,73.742,650,1.327,6315,0.224,0.329,1.56,7.6,78.6
+Z25,Old City Spice Bazaar,Market,15.5,73.832,400,0.503,5253,0.186,0.272,0.79,8.2,85.2
+Z26,Riverside Night Flea Market,Market,15.568,73.752,550,0.95,6133,0.553,0.482,1.9,7.1,72.0
+Z27,Textile & Handicrafts Arcade,Market,15.492,73.83,350,0.385,3864,0.111,0.143,0.57,9.0,90.5
+Z28,Seafood & Produce Central Plaza,Market,15.486,73.824,450,0.636,4992,0.229,0.256,0.91,7.9,79.8
+Z29,Jewelry & Gems Covered Market,Market,15.498,73.828,300,0.283,3491,0.105,0.131,0.48,9.2,95.2
+Z30,Cliffside Panoramic Overlook,Scenic,15.59,73.731,400,0.503,1478,0.343,0.446,3.79,4.2,30.1
+Z31,Eagle Crest Mountain Trail,Scenic,15.52,73.88,900,2.545,1066,0.205,0.371,4.48,3.8,25.2
+Z32,Hidden Lagoon & Valley Gap,Scenic,15.615,73.719,700,1.539,1037,0.466,0.608,4.85,3.4,19.3
+Z33,Coastal Bluff Hiking Path,Scenic,15.538,73.742,800,2.011,1299,0.32,0.42,3.6,4.5,35.0
+Z34,Sunset Point Ridge,Scenic,15.598,73.728,500,0.785,2083,0.374,0.464,3.17,5.1,42.4
+Z35,Waterfall Sanctuary Reserve,Scenic,15.312,74.225,1200,4.524,832,0.101,0.262,5.52,2.8,14.7
+Z36,Central Railway Terminus Square,Transit,15.399,73.931,500,0.785,7981,0.329,0.362,0.37,8.3,88.5
+Z37,Intercity Tourist Bus Terminal,Transit,15.493,73.839,450,0.636,7275,0.385,0.403,0.61,7.8,81.9
+Z38,International Cruise Pier,Transit,15.405,73.805,600,1.131,4149,0.131,0.171,0.75,8.6,90.8
+Z39,Airport Shuttle Transfer Hub,Transit,15.381,73.831,400,0.503,5414,0.387,0.3,0.47,9.1,94.5
+Z40,Water Taxi & Ferry Dock,Transit,15.497,73.82,350,0.385,3938,0.255,0.243,0.7,8.0,84.9
+Z41,Royal Botanical Sanctuary,Park,15.485,73.84,700,1.539,2903,0.118,0.131,1.22,7.5,77.7
+Z42,Urban Riverside Green Park,Park,15.49,73.826,500,0.785,3328,0.224,0.203,0.9,8.0,81.9
+Z43,Dune Eco-Preserve Dunes,Park,15.589,73.735,900,2.545,1193,0.277,0.378,3.4,4.8,38.0
+Z44,Hillside Deer Forest Park,Park,15.472,73.855,850,2.27,1378,0.152,0.255,2.89,5.5,48.1
+Z45,Peace Memorial Sculpture Park,Park,15.508,73.822,450,0.636,2222,0.083,0.118,0.96,8.5,80.6
+Z46,Secluded Sea Caves Point,Scenic,15.625,73.712,600,1.131,674,0.462,0.639,5.18,3.1,18.3
+Z47,Backwater Kayak Launch Point,Waterfront,15.452,73.882,500,0.785,1221,0.128,0.213,2.49,5.8,50.2
+Z48,Heritage Lighthouse Hilltop,Heritage,15.532,73.762,450,0.636,3053,0.326,0.336,2.03,7.0,71.6
+Z49,Gourmet Food Truck Park,Nightlife,15.542,73.768,400,0.503,4679,0.609,0.455,1.41,7.5,75.9
+Z50,Artisan Ceramic Village,Heritage,15.478,73.91,500,0.785,1641,0.05,0.074,1.76,7.6,70.7
+Z51,Surfer Reef Break Beach,Waterfront,15.61,73.722,650,1.327,3150,0.328,0.365,2.71,6.0,53.9
+Z52,Neon Arcade Game Alley,Nightlife,15.554,73.762,250,0.196,3726,0.64,0.494,0.99,8.1,84.2
+Z53,Historic Church of Bells,Heritage,15.505,73.834,350,0.385,3091,0.093,0.11,0.68,8.9,88.3
+Z54,Vintage Souvenir Flea Lane,Market,15.574,73.749,450,0.636,4843,0.395,0.369,1.52,7.2,74.8
+Z55,Pine Forest Canopy Walk,Park,15.465,73.87,750,1.767,1419,0.176,0.295,3.13,5.1,41.6
+Z56,Harbor Ferry Terminal Pier,Transit,15.498,73.815,400,0.503,4709,0.243,0.264,0.82,8.2,85.6
+Z57,Midnight Rave Sandspit,Nightlife,15.63,73.708,700,1.539,2395,0.799,0.837,4.58,3.9,32.3
+Z58,Pilgrim Sanctuary Shrine,Heritage,15.52,73.845,500,0.785,3052,0.132,0.155,1.29,8.0,82.1
+Z59,Scenic Riverfront Jetty,Waterfront,15.491,73.822,350,0.385,3761,0.288,0.265,0.91,7.9,81.9
+Z60,Deserted Quarry Cliff,Scenic,15.57,73.79,600,1.131,681,0.524,0.715,5.02,2.7,14.6

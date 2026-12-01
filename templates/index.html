@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geo-Fenced Tourist Risk Segmentation | K-Means Unsupervised Learning (INT 396)</title>
+    <!-- Leaflet CSS for Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="brand-wrapper">
+            <div class="brand-logo-icon">🛡️</div>
+            <div>
+                <div class="brand-title">Geo-Fenced Tourist Risk Segmentation</div>
+                <div class="brand-subtitle">
+                    <span>K-Means Unsupervised Clustering Pipeline</span>
+                    <span class="badge-course">INT 396 CA Project</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-status-badge">
+            <span class="pulse-dot"></span>
+            <span>Pipeline Active • 60 Geo-Fences Monitored</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main>
+        <!-- KPI Scoreboard -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Monitored Zones</div>
+                <div class="kpi-val" id="kpi-total">60</div>
+                <div class="kpi-sub">Geo-fenced perimeters</div>
+            </div>
+            <div class="kpi-card kpi-safe">
+                <div class="kpi-label">Tier 1: Low Risk (Safe)</div>
+                <div class="kpi-val" id="kpi-safe">--</div>
+                <div class="kpi-sub" style="color: #34d399;">High security & lighting</div>
+            </div>
+            <div class="kpi-card kpi-monitored">
+                <div class="kpi-label">Tier 2: Moderate Risk</div>
+                <div class="kpi-val" id="kpi-monitored">--</div>
+                <div class="kpi-sub" style="color: #67e8f9;">Bustling day/transit hubs</div>
+            </div>
+            <div class="kpi-card kpi-caution">
+                <div class="kpi-label">Tier 3: Elevated Risk</div>
+                <div class="kpi-val" id="kpi-caution">--</div>
+                <div class="kpi-sub" style="color: #fcd34d;">High nocturnal footfall</div>
+            </div>
+            <div class="kpi-card kpi-critical">
+                <div class="kpi-label">Tier 4: Critical Risk</div>
+                <div class="kpi-val" id="kpi-critical">--</div>
+                <div class="kpi-sub" style="color: #fca5a5;">High incident / blindspot</div>
+            </div>
+            <div class="kpi-card kpi-metric">
+                <div class="kpi-label">Avg Response Latency</div>
+                <div class="kpi-val" id="kpi-response">--</div>
+                <div class="kpi-sub">Police dispatch arrival</div>
+            </div>
+            <div class="kpi-card kpi-metric">
+                <div class="kpi-label">Ground-Truth ARI / Sil</div>
+                <div class="kpi-val"><span id="kpi-ari">--</span> <span style="font-size: 1rem; color: #94a3b8;">/</span> <span id="kpi-sil">--</span></div>
+                <div class="kpi-sub">Adjusted Rand / Silhouette</div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs-navigation">
+            <button class="tab-btn active" data-tab="tab-map">🗺️ Geo-Spatial Map</button>
+            <button class="tab-btn" data-tab="tab-analytics">📊 Clustering & Diagnostics</button>
+            <button class="tab-btn" data-tab="tab-simulator">🧪 What-If Risk Simulator</button>
+            <button class="tab-btn" data-tab="tab-validation">📋 Historical Incident Validation</button>
+            <button class="tab-btn" data-tab="tab-data">🗄️ Zone Data Explorer</button>
+        </nav>
+
+        <!-- TAB 1: GEO-SPATIAL MAP -->
+        <div id="tab-map" class="tab-content active">
+            <div class="map-layout-grid">
+                <div class="map-container-box">
+                    <div class="map-header-bar">
+                        <span style="font-size: 0.9rem; font-weight: 600; color: #e2e8f0;">
+                            Interactive Tourist Movement & Safety Tier Map
+                        </span>
+                        <div class="filter-pills-group">
+                            <span class="filter-pill active" data-filter="all">All Zones (60)</span>
+                            <span class="filter-pill" data-filter="1" style="color: #34d399;">Tier 1: Safe</span>
+                            <span class="filter-pill" data-filter="2" style="color: #67e8f9;">Tier 2: Moderate</span>
+                            <span class="filter-pill" data-filter="3" style="color: #fcd34d;">Tier 3: Elevated</span>
+                            <span class="filter-pill" data-filter="4" style="color: #fca5a5;">Tier 4: Critical</span>
+                        </div>
+                    </div>
+                    <div id="leafletMap"></div>
+                </div>
+
+                <!-- Side Info Panel for Zone Details -->
+                <div class="map-side-panel">
+                    <div class="side-card">
+                        <div class="side-card-title">🎨 Risk Tier Legend</div>
+                        <div class="legend-item">
+                            <div><span class="legend-color-dot" style="background: #10b981;"></span> Tier 1 - Low Risk</div>
+                            <span class="badge-risk" style="background: #10b98120; color: #10b981;">Safe Haven</span>
+                        </div>
+                        <div class="legend-item">
+                            <div><span class="legend-color-dot" style="background: #06b6d4;"></span> Tier 2 - Moderate</div>
+                            <span class="badge-risk" style="background: #06b6d420; color: #06b6d4;">Monitored</span>
+                        </div>
+                        <div class="legend-item">
+                            <div><span class="legend-color-dot" style="background: #f59e0b;"></span> Tier 3 - Elevated</div>
+                            <span class="badge-risk" style="background: #f59e0b20; color: #f59e0b;">Caution</span>
+                        </div>
+                        <div class="legend-item">
+                            <div><span class="legend-color-dot" style="background: #ef4444;"></span> Tier 4 - Critical</div>
+                            <span class="badge-risk" style="background: #ef444420; color: #ef4444;">High Alert</span>
+                        </div>
+                    </div>
+
+                    <div class="side-card zone-details-card">
+                        <div class="side-card-title">🔍 Zone Inspector</div>
+                        <div id="selected-zone-info">
+                            <p style="color: var(--text-dim); font-size: 0.85rem; text-align: center; padding: 2rem 0;">
+                                Click any geo-fenced circle or marker on the map to inspect its real-time telemetry, incident rate, and risk tier profile.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: CLUSTERING & DIAGNOSTICS -->
+        <div id="tab-analytics" class="tab-content">
+            <div class="charts-grid">
+                <!-- Elbow Method Curve -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Elbow Method (Inertia / WCSS)</div>
+                            <div class="chart-sub">Within-Cluster Sum of Squares across K=2 to 8 (Inflection at K=4)</div>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="elbowChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Silhouette Score Curve -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Silhouette Analysis across K</div>
+                            <div class="chart-sub">Cluster separation tightness evaluation metric (Maximized separation)</div>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="silhouetteChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Centroid Profile Radar -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">Centroid Multi-Criteria Risk Profile</div>
+                            <div class="chart-sub">Normalized feature fingerprints across the 4 Safety-Risk Tiers</div>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- PCA 2D Space -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <div class="chart-title">PCA 2D Projection Space</div>
+                            <div class="chart-sub">Principal components PC1 & PC2 explain 71.65% total spatial variance</div>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="pcaChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: WHAT-IF RISK SIMULATOR -->
+        <div id="tab-simulator" class="tab-content">
+            <div class="simulator-grid">
+                <!-- Input Parameters Card -->
+                <div class="sim-input-card">
+                    <h3 style="font-size: 1.15rem; margin-bottom: 4px; color: #fff;">🧪 What-If Zone Risk Evaluator</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+                        Simulate a new or hypothetical tourist zone. Adjust the movement telemetry, temporal ratios, and security infrastructure to predict its safety-risk tier.
+                    </p>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Footfall Density (pings / km²):</span>
+                            <span class="slider-val-badge" id="val-footfall">1200 /km²</span>
+                        </div>
+                        <input type="range" id="sim-footfall" min="100" max="5000" step="50" value="1200">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Night Movement Ratio (22:00 - 05:00):</span>
+                            <span class="slider-val-badge" id="val-night">45%</span>
+                        </div>
+                        <input type="range" id="sim-night" min="5" max="95" step="1" value="45">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Average Tourist Dwell Time (minutes):</span>
+                            <span class="slider-val-badge" id="val-dwell">65 min</span>
+                        </div>
+                        <input type="range" id="sim-dwell" min="10" max="180" step="5" value="65">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Historical Incident Rate (per 10k visitors):</span>
+                            <span class="slider-val-badge" id="val-incident">0.25 /10k</span>
+                        </div>
+                        <input type="range" id="sim-incident" min="0.01" max="1.50" step="0.01" value="0.25">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Severe Incident Ratio (% severe emergencies):</span>
+                            <span class="slider-val-badge" id="val-severe">20%</span>
+                        </div>
+                        <input type="range" id="sim-severe" min="0" max="80" step="1" value="20">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Police Outpost Proximity (km):</span>
+                            <span class="slider-val-badge" id="val-police">2.2 km</span>
+                        </div>
+                        <input type="range" id="sim-police" min="0.2" max="6.0" step="0.1" value="2.2">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Street Lighting Infrastructure Score:</span>
+                            <span class="slider-val-badge" id="val-lighting">6.5 /10</span>
+                        </div>
+                        <input type="range" id="sim-lighting" min="1.0" max="10.0" step="0.1" value="6.5">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>CCTV Surveillance Coverage (%):</span>
+                            <span class="slider-val-badge" id="val-cctv">60%</span>
+                        </div>
+                        <input type="range" id="sim-cctv" min="5" max="99" step="1" value="60">
+                    </div>
+
+                    <button class="sim-submit-btn" id="btn-run-simulation">
+                        ⚡ Evaluate Safety-Risk Tier
+                    </button>
+                </div>
+
+                <!-- Simulation Output Card -->
+                <div class="sim-output-card" id="sim-result-container">
+                    <div style="text-align: center; padding: 3rem 1rem; color: var(--text-dim);">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">🎯</div>
+                        <div style="font-weight: 600; color: var(--text-main); font-size: 1.1rem;">Awaiting Simulation Trigger</div>
+                        <p style="font-size: 0.85rem; margin-top: 6px;">
+                            Adjust the sliders on the left and click "Evaluate Safety-Risk Tier" to see real-time K-Means cluster assignment and safety interventions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: HISTORICAL VALIDATION -->
+        <div id="tab-validation" class="tab-content">
+            <div class="val-card">
+                <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 6px;">📋 Unsupervised Cluster Validation Suite</h3>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Validating unsupervised K-Means clusters against ground-truth historical incident-response records (1,500 emergency logs across 12 months).
+                </p>
+
+                <!-- Metric Scores Grid -->
+                <div class="val-metrics-row" id="validation-metrics-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Contingency Matrix Heatmap -->
+                <div style="margin-top: 1.5rem;">
+                    <h4 style="font-size: 1rem; color: #e2e8f0; margin-bottom: 8px;">
+                        Contingency Matrix (K-Means Assigned Tiers vs Historical Incident Ground Truth)
+                    </h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+                        Cross-tabulation assessing cluster purity and alignment with empirical incident risk levels.
+                    </p>
+                    <div id="contingency-table-wrapper" style="overflow-x: auto;">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Statistical Correlation Section -->
+                <div style="margin-top: 1.5rem; background: rgba(255,255,255,0.02); padding: 1.2rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                    <h4 style="font-size: 0.95rem; color: #e2e8f0; margin-bottom: 8px;">
+                        📈 Statistical Correlation & Hypothesis Testing
+                    </h4>
+                    <div id="hypothesis-stats-container">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: ZONE DATA EXPLORER -->
+        <div id="tab-data" class="tab-content">
+            <div class="data-table-container">
+                <div class="table-toolbar">
+                    <input type="text" id="table-search" class="search-input" placeholder="🔍 Search zones by name, category, or risk tier...">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <a href="/api/download/INT396_Project_Presentation.pptx" class="btn-download">📽️ Download Presentation (PPTX)</a>
+                        <a href="/api/download/IEEE_PROJECT_REPORT.pdf" class="btn-download">📑 IEEE Report (PDF)</a>
+                        <a href="/api/download/SOTA_DOCUMENT.pdf" class="btn-download">📚 SOTA Document (PDF)</a>
+                        <a href="/api/download/clustered_zones.csv" class="btn-download">📥 Clustered Zones (CSV)</a>
+                        <a href="/api/download/contingency_matrix.csv" class="btn-download">📊 Contingency Matrix (CSV)</a>
+                        <a href="/api/download/validation_report.json" class="btn-download">📄 Validation JSON</a>
+                    </div>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="zones-table">
+                        <thead>
+                            <tr>
+                                <th>Zone ID</th>
+                                <th>Zone Name</th>
+                                <th>Category</th>
+                                <th>Risk Tier</th>
+                                <th>Footfall Density</th>
+                                <th>Night Footfall %</th>
+                                <th>Avg Dwell</th>
+                                <th>Incident Rate (/10k)</th>
+                                <th>Response Latency</th>
+                                <th>Police Dist</th>
+                                <th>Lighting</th>
+                                <th>CCTV %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="zones-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <b>INT 396: Unsupervised Learning Continuous Assessment (CA) Project</b> •
+            <span>K-Means Clustering of Geo-Fenced Tourist Movement Data by Safety-Risk Tier</span>
+        </div>
+        <div style="margin-top: 6px; font-size: 0.78rem;">
+            Built with Python 3.12, Scikit-Learn, Flask, Leaflet.js, and Chart.js.
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Custom Application JS -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
